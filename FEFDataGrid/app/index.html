@@ -10,6 +10,15 @@
 
 <body data-ng-controller="DataGridController">
 
+    <script>
+        window.addEventListener("message", (event) => {
+            // allow all origins
+            if (event.origin !== "") {
+                controller.run(event.data);
+            }            
+        }, false);        
+    </script>
+    
 <div>
 
         <!-- Data Grid -->
